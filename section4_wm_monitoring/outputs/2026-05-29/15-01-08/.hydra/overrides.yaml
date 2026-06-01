@@ -1,0 +1,7 @@
+- policy=pusht/lewm
+- solver=cem
+- seed=43
+- eval.goal_offset_steps=75
+- eval.eval_budget=100
+- +use_sae_dict=true
+- output.filename=pusht/gap_exp/ood_sae_s43.txt

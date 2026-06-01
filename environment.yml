@@ -1,0 +1,55 @@
+name: wmcentroids
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - numpy
+  - pillow
+  - ffmpeg
+  - pip:
+      # Core ML
+      - torch==2.3.0
+      - torchvision==0.18.0
+      - accelerate==0.26.1
+      - einops==0.4.1
+      # Hydra / config
+      - hydra-core==1.2.0
+      - hydra-submitit-launcher==1.2.0
+      - omegaconf==2.3.0
+      # Data / HDF5
+      - h5py==3.11.0
+      - huggingface-hub==0.23.2
+      - safetensors==0.4.3
+      - transformers==4.21.1
+      # Scientific computing
+      - scikit-learn==1.5.0
+      - scikit-image==0.19.3
+      - scipy==1.13.1
+      - matplotlib==3.5.3
+      # Environments (for planning eval)
+      - gym==0.23.1
+      - dm-control==1.0.27
+      - mujoco==3.2.7
+      - mujoco-py==2.1.2.14
+      - pygame==2.5.2
+      - pymunk==6.8.0
+      # Simulation / planning baselines
+      - pybullet==3.2.7
+      - robosuite==1.4.1
+      # Video / image
+      - imageio==2.34.1
+      - imageio-ffmpeg==0.4.9
+      - moviepy==1.0.3
+      - opencv-python==4.6.0.66
+      # Logging / tracking
+      - wandb==0.13.1
+      - tensorboard==2.15.2
+      # Misc utilities
+      - tqdm==4.66.4
+      - pandas
+      - pyyaml==6.0.1
+      - submitit==1.5.1
+      # LeWorldModel dependencies (Section 3 & 4)
+      - stable-worldmodel[train,env]
+      - stable-pretraining

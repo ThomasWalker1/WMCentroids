@@ -1,0 +1,7 @@
+- policy=tworoom/lewm
+- solver=cem
+- seed=42
+- eval.goal_offset_steps=75
+- eval.eval_budget=100
+- +rp_seed=42
+- output.filename=tworoom/gap_exp/ood_rp_s42.txt
