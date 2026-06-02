@@ -268,6 +268,50 @@ allowing resumption after interruptions.
 ./run_sae_multiseed.sh
 ```
 
+**Extended experiments** (additional results added to the paper):
+
+#### OOD Calibration Signal Analysis
+
+Re-runs OOD evaluations with per-episode logging enabled (the original
+`run_experiments.sh` OOD files have truncated `.log.json` stubs), then
+analyses the per-episode c_cen and omp-cen distributions. Produces the
+OOD stratification finding: Push-T low-confidence episodes have SR ≈ 3%
+(c_cen acts as a goal-feasibility gate rather than a replanning trigger),
+while TwoRoom low-confidence episodes retain SR ≈ 20% (adaptive replanning
+benefit still holds).
+
+```bash
+# Re-run OOD with per-episode logging (~7 h per task on an A6000)
+./run_ood_adaptive.sh pusht
+./run_ood_adaptive.sh tworoom
+
+# Analyse c_cen and omp-cen distributions (stratification results)
+python analyse_ood_adaptive.py --task pusht
+python analyse_ood_adaptive.py --task tworoom
+```
+
+#### Layer Selection for c_cen
+
+Evaluates three layer-selection strategies (oracle, fixed heuristic, and
+mean across layers) for the calibration signal c_cen. Key finding: L0
+recovers oracle performance on Push-T (AUC within 0.001 of oracle), and L5
+is oracle-optimal on TwoRoom consistently across all seeds — a practical
+task-adaptive rule that requires no post-hoc tuning.
+
+```bash
+python analyse_calib_layer_selection.py
+```
+
+#### Reconstruction-Error Baseline
+
+The FD1 (`centroid_recon_err`) and FD2 (`activation_recon_err`) fields
+computed by `eval_feature_dict.py` implement VAE-style monitoring: OMP
+sparse reconstruction error on the training dictionary. These are already
+present in the `.txt` output files produced by `run_experiments.sh` and
+can be extracted with `analyse_gap_results.py`. Across all conditions,
+these signals achieve AUC 0.55–0.79, substantially below c_cen (0.88–0.92)
+and omp-cen (0.96).
+
 ---
 
 ### Appendix B — Centroid Regularization during Training
