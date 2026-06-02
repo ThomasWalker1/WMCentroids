@@ -1,0 +1,63 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Virtual environments / Conda
+.venv/
+venv/
+env/
+*.conda/
+
+# PyTorch / model artifacts
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Data files
+*.h5
+*.hdf5
+*.pkl
+*.pickle
+*.npy
+*.npz
+*.csv
+*.parquet
+data/
+
+# Hydra outputs
+outputs/
+multirun/
+.hydra/
+
+# Logs
+*.log
+logs/
+runs/
+
+# Weights & Biases
+wandb/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*~
+
+# Secrets
+.env
+*.key
