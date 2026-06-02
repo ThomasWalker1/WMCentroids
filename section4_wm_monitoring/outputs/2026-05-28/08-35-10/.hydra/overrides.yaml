@@ -1,6 +1,0 @@
-- policy=pusht/lewm
-- solver=cem
-- seed=43
-- eval.goal_offset_steps=25
-- eval.eval_budget=50
-- output.filename=pusht/gap_exp/indist_s43_v2.txt

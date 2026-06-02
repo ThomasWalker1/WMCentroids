@@ -263,10 +263,21 @@ allowing resumption after interruptions.
 ```bash
 # W2 random-projection ablation (Tab. 2 footnote)
 ./run_rand_proj_ablation.sh
+python analyse_rand_proj_ablation.py
 
-# Multi-seed SAE training
+# Multi-seed SAE training and aggregation (sae-cen and sae-act rows in Tab. 1)
 ./run_sae_multiseed.sh
+python analyse_sae_results.py
 ```
+
+> **Tip:** If you already have a `feature_dicts.pt` from a previous run of
+> `build_feature_dictionary.py` and want to re-fit the SAE without re-running
+> model forward passes, use `build_sae_from_existing.py`:
+>
+> ```bash
+> python build_sae_from_existing.py --task pusht
+> python build_sae_from_existing.py --task tworoom
+> ```
 
 **Extended experiments** (additional results added to the paper):
 
